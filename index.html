@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>لوحة التحكم</title>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen flex">
+
+    <!-- زرار القائمة (موبايل) -->
+    <button id="menuBtn" class="md:hidden fixed top-4 right-4 z-50 p-2 bg-gray-800 rounded-lg">
+        <i class="fas fa-bars"></i>
+    </button>
+
+
+    <!-- القائمة الجانبية -->
+    <aside id="sidebar"
+        class="fixed md:fixed top-0 right-0 h-screen w-64 bg-gray-800/95 backdrop-blur-md shadow-xl transform translate-x-full md:translate-x-0 transition-transform duration-300 z-40 flex flex-col">
+        <!-- لوجو -->
+        <div class="p-6 border-b border-gray-700">
+            <h2 class="text-xl font-bold text-cyan-400">⚡ النظام</h2>
+        </div>
+        <!-- روابط -->
+        <nav class="flex-1 mt-4 space-y-2 px-4">
+            <a href="#" data-page="dashboard"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700/70 transition">
+                <i class="fas fa-home w-6 text-cyan-400"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" data-page="addItemPage"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700/70 transition">
+                <i class="fas fa-plus-circle w-6 text-cyan-400"></i>
+                <span>إضافة صنف</span>
+            </a>
+
+            <a href="#" data-page="production"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700/70 transition">
+                <i class="fas fa-industry w-6 text-cyan-400"></i>
+                <span>الإنتاج</span>
+            </a>
+            <a href="#" data-page="store"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-700/70 transition">
+                <i class="fas fa-warehouse w-6 text-cyan-400"></i>
+                <span>المخزن</span>
+            </a>
+        </nav>
+        <!-- الفوتر -->
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            &copy; 2025 جميع الحقوق محفوظة
+        </div>
+    </aside>
+
+    <!-- المحتوى -->
+    <main class="flex-1 p-6 md:mr-64 pt-14 md:pt-6">
+
+        <!-- الصفحة الرئيسية -->
+        <div id="dashboardPage" class="grid gap-6 md:grid-cols-3">
+            <div class="bg-gray-800 p-6 rounded-2xl shadow">
+                <h3 class="text-lg font-semibold mb-2">إحصائية 1</h3>
+                <p>تفاصيل...</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-2xl shadow">
+                <h3 class="text-lg font-semibold mb-2">إحصائية 2</h3>
+                <p>تفاصيل...</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-2xl shadow">
+                <h3 class="text-lg font-semibold mb-2">إحصائية 3</h3>
+                <p>تفاصيل...</p>
+            </div>
+        </div>
+
+        <!-- صفحة الإنتاج -->
+        <div id="productionPage" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold mb-4">صفحة الإنتاج</h2>
+            <div class="bg-gray-800 p-6 rounded-2xl shadow">محتوى صفحة الإنتاج...</div>
+        </div>
+
+        <!-- صفحة المخزن -->
+        <div id="storePage" class="hidden space-y-6">
+            <h2 class="text-2xl font-bold mb-4">إدارة المخزن</h2>
+
+            <!-- زرار فتح المودال + الفلاتر -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+                <button id="openModal" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg">
+                    إضافة / صرف
+                </button>
+
+                <div class="flex gap-3">
+                    <!-- فلتر العملية -->
+                    <select id="filterOperation" class="p-2 rounded bg-gray-800">
+                        <option value="all">كل العمليات</option>
+                        <option value="إضافة">إضافة</option>
+                        <option value="صرف">صرف</option>
+                    </select>
+
+                    <!-- فلتر الصنف -->
+                    <select id="filterItem" class="p-2 rounded bg-gray-800">
+                        <option value="all">كل الأصناف</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- المودال -->
+            <div id="modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+                <div class="bg-gray-900 p-6 rounded-2xl w-full max-w-2xl shadow-xl">
+                    <h3 class="text-xl font-bold mb-4">عملية جديدة</h3>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <select id="operationType" class="p-2 rounded bg-gray-800">
+                            <option value="add">إضافة</option>
+                            <option value="remove">صرف</option>
+                        </select>
+                        <input type="date" id="dateInput" class="p-2 rounded bg-gray-800">
+                        <input type="text" id="itemInput" placeholder="الصنف" class="p-2 rounded bg-gray-800">
+                        <input type="number" id="qtyInput" placeholder="الكمية" class="p-2 rounded bg-gray-800">
+                        <input type="number" id="priceInput" placeholder="السعر" class="p-2 rounded bg-gray-800">
+                    </div>
+
+                    <div class="flex justify-end gap-2 mt-6">
+                        <button id="closeModal" class="px-4 py-2 bg-gray-600 rounded-lg">إغلاق</button>
+                        <button id="saveBtn" class="px-4 py-2 bg-cyan-600 rounded-lg">إضافة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الجدول -->
+            <div class="overflow-auto">
+                <table class="min-w-full border border-gray-700 text-sm">
+                    <thead class="bg-gray-700">
+                        <tr>
+                            <th class="p-2 border border-gray-600">العملية</th>
+                            <th class="p-2 border border-gray-600">التاريخ</th>
+                            <th class="p-2 border border-gray-600">الصنف</th>
+                            <th class="p-2 border border-gray-600">الكمية</th>
+                            <th class="p-2 border border-gray-600">السعر</th>
+                            <th class="p-2 border border-gray-600">إجمالي التكلفة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storeTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- صفحة إضافة صنف -->
+        <div id="addItemPage" class="hidden p-6">
+            <h2 class="text-xl font-bold mb-4 text-cyan-400">إضافة صنف</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <input type="date" id="itemDate" class="p-2 rounded bg-gray-800" />
+                <input type="text" id="itemName" placeholder="اسم الصنف" class="p-2 rounded bg-gray-800" />
+            </div>
+
+            <button id="addItemBtn" class="px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg mb-4">
+                إضافة
+            </button>
+
+            <!-- جدول الأصناف -->
+            <div class="overflow-auto">
+                <table class="min-w-full border border-gray-700 text-center">
+                    <thead class="bg-gray-800">
+                        <tr>
+                            <th class="p-2 border border-gray-700">م</th>
+                            <th class="p-2 border border-gray-700">التاريخ</th>
+                            <th class="p-2 border border-gray-700">الصنف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed inset-0 flex items-center justify-center z-50 pointer-events-none"></div>
+
+    <script>
+        // زر القائمة في الموبايل
+        const menuBtn = document.getElementById("menuBtn");
+        const sidebar = document.getElementById("sidebar");
+        menuBtn.addEventListener("click", () => {
+            sidebar.classList.toggle("translate-x-full");
+        });
+
+        // تبديل الصفحات
+        const dashboardPage = document.getElementById("dashboardPage");
+        const productionPage = document.getElementById("productionPage");
+        const storePage = document.getElementById("storePage");
+        const addItemPage = document.getElementById("addItemPage"); // ✅ جديد
+        const navLinks = document.querySelectorAll("nav a");
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.preventDefault();
+                const page = link.dataset.page;
+
+                // اخفاء كل الصفحات
+                dashboardPage.classList.add("hidden");
+                productionPage.classList.add("hidden");
+                storePage.classList.add("hidden");
+                addItemPage.classList.add("hidden"); // ✅ جديد
+
+                // اظهار الصفحة المطلوبة
+                if (page === "dashboard") dashboardPage.classList.remove("hidden");
+                if (page === "production") productionPage.classList.remove("hidden");
+                if (page === "store") storePage.classList.remove("hidden");
+                if (page === "addItemPage") addItemPage.classList.remove("hidden"); // ✅ جديد
+            });
+        });
+
+        // إغلاق القائمة الجانبية بعد الضغط على أي لينك (في الموبايل بس)
+        const navLinksSide = document.querySelectorAll("aside a");
+
+        navLinksSide.forEach(link => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add("translate-x-full");
+                }
+            });
+        });
+
+        function showToast(message, type = "success") {
+            const toast = document.createElement("div");
+            toast.className = `px-6 py-3 rounded-xl shadow-lg text-white text-lg font-bold animate-fadeIn pointer-events-auto
+    ${type === "success" ? "bg-green-600" : "bg-red-600"}`;
+            toast.textContent = message;
+
+            const container = document.getElementById("toastContainer");
+            container.innerHTML = ""; // عشان يظهر Toast واحد بس في النص
+            container.appendChild(toast);
+
+            // يختفي بعد 3 ثواني
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "transition", "duration-500");
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+
+        // المودال
+        const openModal = document.getElementById("openModal");
+        const closeModal = document.getElementById("closeModal");
+        const modal = document.getElementById("modal");
+
+        openModal.addEventListener("click", () => modal.classList.remove("hidden"));
+        closeModal.addEventListener("click", () => modal.classList.add("hidden"));
+
+        // تغيير نص زر الحفظ حسب نوع العملية
+        const operationType = document.getElementById("operationType");
+        const saveBtn = document.getElementById("saveBtn");
+        operationType.addEventListener("change", () => {
+            saveBtn.textContent = operationType.value === "add" ? "إضافة" : "صرف";
+        });
+
+        // حفظ البيانات للجدول
+        const storeTable = document.getElementById("storeTable");
+        saveBtn.addEventListener("click", () => {
+            const op = operationType.value === "add" ? "إضافة" : "صرف";
+            const date = document.getElementById("dateInput").value;
+            const item = document.getElementById("itemInput").value;
+            const qty = parseFloat(document.getElementById("qtyInput").value) || 0;
+            const price = parseFloat(document.getElementById("priceInput").value) || 0;
+            const total = qty * price;
+
+            if (!date || !item || !qty || !price) return;
+
+            const row = document.createElement("tr");
+
+            // تحديد لون العملية
+            let opClass = "";
+            if (op === "إضافة") {
+                opClass = "bg-yellow-400 text-black"; // أصفر / جولد
+            } else if (op === "صرف") {
+                opClass = "bg-red-400 text-white"; // أحمر فاتح
+            }
+
+            row.innerHTML = `
+  <td class="p-2 border border-gray-700 text-center">
+    <span class="px-2 py-1 rounded font-bold ${opClass}">
+      ${op}
+    </span>
+  </td>
+  <td class="p-2 border border-gray-700 text-center">${date}</td>
+  <td class="p-2 border border-gray-700 text-center">${item}</td>
+  <td class="p-2 border border-gray-700 text-center">${qty}</td>
+  <td class="p-2 border border-gray-700 text-center">${price}</td>
+  <td class="p-2 border border-gray-700 text-center">
+    <span class="px-2 py-1 rounded font-bold bg-green-400 text-black">
+      ${total}
+    </span>
+  </td>
+`;
+            storeTable.appendChild(row);
+
+            modal.classList.add("hidden");
+
+            showToast("✅ تم الحفظ بنجاح", "success");
+        });
+
+        // جدول الأصناف
+        const addItemBtn = document.getElementById("addItemBtn");
+        const itemDate = document.getElementById("itemDate");
+        const itemName = document.getElementById("itemName");
+        const itemsTableBody = document.getElementById("itemsTableBody");
+
+        let itemCounter = 0;
+
+        addItemBtn.addEventListener("click", () => {
+            const date = itemDate.value;
+            const name = itemName.value.trim();
+
+            if (!date || !name) return;
+
+            itemCounter++;
+
+            const row = document.createElement("tr");
+            row.innerHTML = `
+    <td class="p-2 border border-gray-700">${itemCounter}</td>
+    <td class="p-2 border border-gray-700">${date}</td>
+    <td class="p-2 border border-gray-700">${name}</td>
+  `;
+
+            itemsTableBody.appendChild(row);
+
+            // تفريغ الحقول
+            itemDate.value = "";
+            itemName.value = "";
+            showToast("✅ تم إضافة الصنف بنجاح", "success");
+        });
+
+    </script>
+</body>
+
+</html>
